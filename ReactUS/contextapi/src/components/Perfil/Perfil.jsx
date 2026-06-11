@@ -1,36 +1,37 @@
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import { UsuarioContext } from "../../context/UsuarioContext"
 
 const Perfil = () => {
-    // context - destructuring
-    const {usuario} = useContext(UsuarioContext)//state global
-    //satates e variaveis
-    const [novoUsuario, setNovoUsuario] = useState()//state é local
+    // contexts - destyructuring
+    const {usuario, setUsuario} = useContext(UsuarioContext)
+    const [novoUsuario, setNovoUsuario] = useState("")
 
-    //ciclo de vida e funções
+    const login = () => {
+        //pega o usuario e coloca no storage - 
+        localStorage.setItem("usuario", JSON.stringify(novoUsuario))
+        setUsuario(novoUsuario)
+        setNovoUsuario("")//limpa os dados 
+    }
 
-    //jsx
-    return(
+
+    return (
         <div>
-        <h2>Página de Perfil ({usuario})</h2>
+            <h2>Pagina de Perfil ({usuario})</h2>
 
-        <input type="text"
-        placeholder="Digite um Novo Usuário" />
+            <input 
+                type="text" 
+                placeholder="digite o novo usuário"
+                value={novoUsuario} 
+                onChange={(e) => {
+                    setNovoUsuario(e.target.value)
+                }}
+            />
 
-        <input type="text"
-         placeholder="Digite o novo usuário"
-         onChange={(e) => {
-            setNovoUsuario(e.target.value)
-         }}
-        
-        />
-
-        <button
-            Onclick={() => {
-              setUsuario("Pedro")
+            <button onClick={() => {
+                login()
             }}
-         />Trocar Usuário
-         <p>Novo Usuário: <strong>{novoUsuario}</strong></p>
+            >Entrar</button>
+            <p>Novo Usuario: <strong>{novoUsuario}</strong></p>
         </div>
     )
 }

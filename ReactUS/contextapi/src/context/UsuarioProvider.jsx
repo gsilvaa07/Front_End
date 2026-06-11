@@ -1,8 +1,14 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { UsuarioContext } from "./UsuarioContext"
 
 export const UsuarioProvider = ({children}) => {
-    const [usuario, setUsuario] = useState("Gs")
+    const [usuario, setUsuario] = useState(null)
+
+    useEffect(() => {
+        const usuarioLogado = JSON.parse(localStorage.getItem("Usuario"))
+        setUsuario(usuarioLogado)
+    }, [])
+
 
     return(
         <UsuarioContext.Provider
